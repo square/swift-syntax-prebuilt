@@ -46,7 +46,7 @@ jobs:
           if-no-files-found: error
 
   build-linux-x86_64:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # setup-swift does not support ubuntu-latest (26.04)
     env:
       TARGET_PLATFORM: linux-x86_64
       # rules_swift's Linux toolchain requires clang; ubuntu-latest defaults to gcc.
