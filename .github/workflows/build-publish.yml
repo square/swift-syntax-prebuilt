@@ -58,7 +58,7 @@ jobs:
       - name: Select Xcode ${{ env.XCODE_VERSION }}
         run: sudo xcode-select -s /Applications/Xcode_${{ env.XCODE_VERSION }}.app
       - name: Clone repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
       - name: Clone SwiftSyntax
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -70,7 +70,7 @@ jobs:
       - name: Build SwiftSyntax for macos-arm64
         run: ./build.sh build
       - name: Upload per-platform staging artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: staging-macos-arm64
           path: staging/macos-arm64.tar.gz
@@ -85,7 +85,7 @@ jobs:
       CXX: clang++
     steps:
       - name: Install Swift ${{ env.SWIFT_VERSION_LINUX }}
-        uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
+        uses: swift-actions/setup-swift@v2.4.0
         with:
           swift-version: ${{ env.SWIFT_VERSION_LINUX }}
       - name: Install clang + buildozer + jq
@@ -98,7 +98,7 @@ jobs:
           chmod +x /tmp/buildozer
           sudo mv /tmp/buildozer /usr/local/bin/buildozer
       - name: Clone repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
       - name: Clone SwiftSyntax
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -110,7 +110,7 @@ jobs:
       - name: Build SwiftSyntax for linux-x86_64
         run: ./build.sh build
       - name: Upload per-platform staging artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: staging-linux-x86_64
           path: staging/linux-x86_64.tar.gz
@@ -125,9 +125,9 @@ jobs:
       contents: write # gh release create
     steps:
       - name: Clone repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
       - name: Download per-platform staging artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           path: staging
           pattern: staging-*
